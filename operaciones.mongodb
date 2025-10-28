@@ -1,0 +1,109 @@
+use('techstore');
+
+db.productos.drop();
+
+db.productos.insertMany([
+  {
+    nombre: "Mago Oscuro",
+    sku: "YG-001",
+    precio: 12.99,
+    stock: 30,
+    tipo_producto: "Carta Mágica",
+    fecha_creacion: new Date(),
+    especificaciones: {
+      tipo: "Monstruo",
+      atributo: "Oscuridad",
+      nivel: 7,
+      ataque: 2500,
+      defensa: 2100,
+      rareza: "Ultra Rara"
+    }
+  },
+  {
+    nombre: "Dragón Blanco de Ojos Azules",
+    sku: "YG-002",
+    precio: 15.50,
+    stock: 20,
+    tipo_producto: "Carta Monstruo",
+    fecha_creacion: new Date(),
+    especificaciones: {
+      tipo: "Monstruo",
+      atributo: "Luz",
+      nivel: 8,
+      ataque: 3000,
+      defensa: 2500,
+      rareza: "Secreta"
+    }
+  },
+  {
+    nombre: "Renacer del Monstruo",
+    sku: "YG-003",
+    precio: 7.99,
+    stock: 50,
+    tipo_producto: "Carta Mágica",
+    fecha_creacion: new Date(),
+    especificaciones: {
+      tipo: "Mágica",
+      efecto: "Revive un monstruo del Cementerio",
+      rareza: "Super Rara"
+    }
+  },
+  {
+    nombre: "Cilindro Mágico",
+    sku: "YG-004",
+    precio: 5.75,
+    stock: 40,
+    tipo_producto: "Carta Trampa",
+    fecha_creacion: new Date(),
+    especificaciones: {
+      tipo: "Trampa",
+      efecto: "Niega un ataque y refleja el daño al oponente",
+      rareza: "Rara"
+    }
+  },
+  {
+    nombre: "Exodia el Prohibido",
+    sku: "YG-005",
+    precio: 25.00,
+    stock: 10,
+    tipo_producto: "Carta Monstruo",
+    fecha_creacion: new Date(),
+    especificaciones: {
+      tipo: "Monstruo",
+      atributo: "Oscuridad",
+      nivel: 3,
+      ataque: 1000,
+      defensa: 1000,
+      efecto: "Si tienes las 5 piezas, ganas el duelo automáticamente",
+      rareza: "Legendaria"
+    }
+  }
+]);
+
+//Mostrar todos los productos
+db.productos.find().pretty();
+
+//Mostrar solo las cartas del tipo 'Carta Monstruo'
+db.productos.find({ tipo_producto: "Carta Monstruo" }).pretty();
+
+//Mostrar productos con stock > 10 y precio < 1000
+db.productos.find({ stock: { $gt: 10 }, precio: { $lt: 1000 } }).pretty();
+
+//Mostrar solo nombre, precio y stock de las cartas mágicas
+db.productos.find(
+  { tipo_producto: "Carta Mágica" },
+  { nombre: 1, precio: 1, stock: 1, _id: 0 }
+).pretty();
+
+//Se vendió una carta reducir stock en 1
+db.productos.updateOne(
+  { sku: "YG-003" },
+  { $inc: { stock: -1 } }
+);
+
+//Subir el precio y registrar fecha de revisión
+const HoraEcuador = new Date(new Date().getTime() - (5 * 60 * 60 * 1000));
+db.productos.updateOne(
+    { sku: "YG-002" },
+    { $set: { precio: 7.77, Fecha_revision: HoraEcuador } }
+    );
