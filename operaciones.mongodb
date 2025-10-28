@@ -1,7 +1,10 @@
+//codigo para usar el la base de datos techstore o crearla si no existe
 use('techstore');
 
+//codigo para borrar la coleccion productos si ya existe
 db.productos.drop();
 
+//insercion de los datos de cartas para techstore
 db.productos.insertMany([
   {
     nombre: "Mago Oscuro",
@@ -78,7 +81,7 @@ db.productos.insertMany([
       rareza: "Legendaria"
     }
   }
-]);
+]);O
 
 //Mostrar todos los productos
 db.productos.find().pretty();
